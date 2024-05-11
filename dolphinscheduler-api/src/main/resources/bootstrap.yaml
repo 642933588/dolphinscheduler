@@ -14,10 +14,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-
 spring:
   application:
-    name: api-server
+    name: ruoyi-dolphinscheduler
+  profiles:
+    # 环境配置
+    active: mysql
   cloud:
     kubernetes:
       reload:
@@ -26,3 +28,15 @@ spring:
       config:
         sources:
           - name: ${spring.application.name}
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: 192.168.210.10:8848
+      config:
+        # 配置中心地址
+        server-addr: 192.168.210.10:8848
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}

@@ -21,5 +21,7 @@ public class TenantConstants {
 
     public static final String DEFAULT_TENANT_CODE = "default";
 
+    public static final int DEFAULT_TENANT_Id = -1;
+
     public static final String BOOTSTRAPT_SYSTEM_USER = System.getProperty("user.name");
 }

@@ -23,6 +23,7 @@ interface UserState {
   baseResDir: string
   baseUdfDir: string
   userInfo: UserInfoRes | {}
+  isUserInfoLoaded: boolean
 }
 
 export { UserState }

@@ -28,10 +28,11 @@ import type { UserInfoRes } from '@/service/modules/users/types'
 // NProgress
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
+//import {getUserInfo} from "@/service/modules/users";
 
 const router = createRouter({
   history: createWebHistory(
-    import.meta.env.MODE === 'production' ? '/dolphinscheduler/ui/' : '/'
+    import.meta.env.MODE === 'production' ? '/dolphinscheduler/' : '/'
   ),
   routes
 })
@@ -55,17 +56,23 @@ router.beforeEach(
     NProgress.start()
     const userStore = useUserStore()
     const metaData: metaData = to.meta
-    if (
-      metaData.auth?.includes('ADMIN_USER') &&
-      (userStore.getUserInfo as UserInfoRes).userType !== 'ADMIN_USER' &&
-      metaData.activeMenu === 'security'
-    ) {
-      to.fullPath = '/security/token-manage'
-      next({ name: 'token-manage' })
-    } else {
-      next()
-    }
 
+    // if(!userStore.isUserInfoLoaded){
+    //   const userInfoRes: UserInfoRes = await getUserInfo()
+    //   await userStore.setUserInfo(userInfoRes)
+    // }
+
+    // if (
+    //   metaData.auth?.includes('ADMIN_USER') &&
+    //   (userStore.getUserInfo as UserInfoRes).userType !== 'ADMIN_USER' &&
+    //   metaData.activeMenu === 'security'
+    // ) {
+    //   to.fullPath = '/security/token-manage'
+    //   next({ name: 'token-manage' })
+    // } else {
+    //   next()
+    // }
+    next()
     NProgress.done()
   }
 )

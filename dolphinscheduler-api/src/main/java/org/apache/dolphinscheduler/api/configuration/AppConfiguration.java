@@ -23,6 +23,7 @@ import org.apache.dolphinscheduler.api.interceptor.RateLimitInterceptor;
 
 import java.util.Locale;
 
+import org.apache.dolphinscheduler.api.interceptor.UserHandlerInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -63,9 +64,15 @@ public class AppConfiguration implements WebMvcConfigurer {
         return new CorsFilter(configSource);
     }
 
-    @Bean
+//    @Bean
     public LoginHandlerInterceptor loginInterceptor() {
+
         return new LoginHandlerInterceptor();
+    }
+
+    @Bean
+    public UserHandlerInterceptor userInterceptor() {
+        return new UserHandlerInterceptor();
     }
 
     /**
@@ -88,7 +95,7 @@ public class AppConfiguration implements WebMvcConfigurer {
         return new LocaleChangeInterceptor();
     }
 
-    @Bean
+//    @Bean
     public RateLimitInterceptor createRateLimitInterceptor() {
         return new RateLimitInterceptor(apiConfig.getTrafficControl());
     }
@@ -101,7 +108,7 @@ public class AppConfiguration implements WebMvcConfigurer {
         if (trafficControl.isGlobalSwitch() || trafficControl.isTenantSwitch()) {
             registry.addInterceptor(createRateLimitInterceptor());
         }
-        registry.addInterceptor(loginInterceptor())
+        registry.addInterceptor(userInterceptor())
                 .addPathPatterns(LOGIN_INTERCEPTOR_PATH_PATTERN)
                 .excludePathPatterns(LOGIN_PATH_PATTERN, REGISTER_PATH_PATTERN,
                         "/swagger-resources/**", "/webjars/**", "/v3/api-docs/**", "/api-docs/**", "/swagger-ui.html",

@@ -76,6 +76,7 @@ const err = (err: AxiosError): Promise<AxiosError> => {
 service.interceptors.request.use((config: AxiosRequestConfig<any>) => {
   config.headers = config.headers || {}
   config.headers.sessionId = userStore.getSessionId
+  config.headers.Authorization = 'Bearer ' + cookies.get('Authorization')
   const language = cookies.get('language')
   if (language) config.headers.language = language
 

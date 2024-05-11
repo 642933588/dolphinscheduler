@@ -26,7 +26,8 @@ export const useUserStore = defineStore({
     securityConfigType: '',
     baseResDir: '',
     baseUdfDir: '',
-    userInfo: {}
+    userInfo: {},
+    isUserInfoLoaded: false
   }),
   persist: true,
   getters: {
@@ -55,6 +56,7 @@ export const useUserStore = defineStore({
     },
     setUserInfo(userInfo: UserInfoRes | {}): void {
       this.userInfo = userInfo
+      this.isUserInfoLoaded = true
     },
     setBaseResDir(baseResDir: string): void {
       this.baseResDir = baseResDir
