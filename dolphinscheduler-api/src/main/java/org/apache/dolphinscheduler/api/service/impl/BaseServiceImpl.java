@@ -38,6 +38,7 @@ import java.util.Objects;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 
 /**
  * base service impl
@@ -46,6 +47,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 public class BaseServiceImpl implements BaseService {
 
     @Autowired
+    @Qualifier("ruoyiResourcePermissionCheckServiceImpl")
     protected ResourcePermissionCheckService resourcePermissionCheckService;
 
     /**
@@ -163,8 +165,7 @@ public class BaseServiceImpl implements BaseService {
                 resourcePermissionCheckService.operationPermissionCheck(type, user.getId(), permissionKey, log);
         boolean resourcePermissionCheck = resourcePermissionCheckService.resourcePermissionCheck(type, ids,
                 user.getUserType().equals(UserType.ADMIN_USER) ? 0 : user.getId(), log);
-//        return operationPermissionCheck && resourcePermissionCheck;
-        return true;
+        return operationPermissionCheck && resourcePermissionCheck;
     }
 
     /**
