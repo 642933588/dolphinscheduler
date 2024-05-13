@@ -34,6 +34,7 @@ import org.apache.dolphinscheduler.api.enums.Status;
 import org.apache.dolphinscheduler.api.exceptions.ServiceException;
 import org.apache.dolphinscheduler.api.metrics.ApiServerMetrics;
 import org.apache.dolphinscheduler.api.service.ResourcesService;
+import org.apache.dolphinscheduler.api.service.extend.ExtendSysUserService;
 import org.apache.dolphinscheduler.api.utils.PageInfo;
 import org.apache.dolphinscheduler.api.utils.RegexUtils;
 import org.apache.dolphinscheduler.api.utils.Result;
@@ -101,7 +102,7 @@ public class ResourcesServiceImpl extends BaseServiceImpl implements ResourcesSe
     private TenantMapper tenantMapper;
 
     @Autowired
-    private UserMapper userMapper;
+    private ExtendSysUserService userMapper;
 
     @Autowired(required = false)
     private StorageOperate storageOperate;

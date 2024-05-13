@@ -65,6 +65,7 @@ public class UserHandlerInterceptor implements HandlerInterceptor, Ordered {
         user.setId(loginUser.getUserid().intValue());
         user.setUserType(SecurityUtils.isAdmin(loginUser.getUserid()) ? UserType.ADMIN_USER : UserType.GENERAL_USER);
         user.setTenantId(TenantConstants.DEFAULT_TENANT_Id);
+        user.setTenantCode(TenantConstants.DEFAULT_TENANT_CODE);
         request.setAttribute(Constants.SESSION_USER, user);
         return true;
     }
