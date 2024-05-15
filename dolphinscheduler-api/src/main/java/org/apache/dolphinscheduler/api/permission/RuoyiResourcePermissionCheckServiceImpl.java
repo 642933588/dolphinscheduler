@@ -46,21 +46,6 @@ import java.util.Set;
 public class RuoyiResourcePermissionCheckServiceImpl extends ResourcePermissionCheckServiceImpl {
 
     @Override
-    public boolean resourcePermissionCheck(Object authorizationType, Object[] needChecks, Integer userId,
-                                           Logger logger) {
-        if (Objects.nonNull(needChecks) && needChecks.length > 0) {
-            Set<?> originResSet = new HashSet<>(Arrays.asList(needChecks));
-            Set<?> ownResSets = RESOURCE_LIST_MAP.get(authorizationType).listAuthorizedResourceIds(userId, logger);
-            boolean checkResult = ownResSets != null && ownResSets.containsAll(originResSet);
-            if (!checkResult) {
-                logger.warn("User does not have resource permission on associated resources, userId:{}", userId);
-            }
-            return checkResult;
-        }
-        return true;
-    }
-
-    @Override
     public boolean operationPermissionCheck(Object authorizationType, Integer userId,
                                             String permissionKey, Logger logger) {
         if (SecurityUtils.isAdmin(userId.longValue())) {

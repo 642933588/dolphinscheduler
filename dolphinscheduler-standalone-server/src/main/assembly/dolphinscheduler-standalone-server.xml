@@ -100,10 +100,10 @@
             </includes>
             <outputDirectory>conf</outputDirectory>
         </fileSet>
-        <fileSet>
-            <directory>${basedir}/../dolphinscheduler-ui/dist</directory>
-            <outputDirectory>./ui</outputDirectory>
-        </fileSet>
+<!--        <fileSet>-->
+<!--            <directory>${basedir}/../dolphinscheduler-ui/dist</directory>-->
+<!--            <outputDirectory>./ui</outputDirectory>-->
+<!--        </fileSet>-->
     </fileSets>
 
     <dependencySets>
