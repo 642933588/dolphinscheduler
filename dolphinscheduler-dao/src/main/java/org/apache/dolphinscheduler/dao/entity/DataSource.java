@@ -17,6 +17,8 @@
 
 package org.apache.dolphinscheduler.dao.entity;
 
+import com.ruoyi.common.translation.annotation.Translation;
+import com.ruoyi.common.translation.constant.TransConstant;
 import org.apache.dolphinscheduler.spi.enums.DbType;
 
 import java.util.Date;
@@ -48,6 +50,7 @@ public class DataSource {
      * user name
      */
     @TableField(exist = false)
+    @Translation(type = TransConstant.USER_ID_TO_NAME, mapper = "userId")
     private String userName;
 
     /**
