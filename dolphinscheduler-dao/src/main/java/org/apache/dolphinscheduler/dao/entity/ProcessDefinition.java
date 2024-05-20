@@ -17,6 +17,8 @@
 
 package org.apache.dolphinscheduler.dao.entity;
 
+import com.ruoyi.common.translation.annotation.Translation;
+import com.ruoyi.common.translation.constant.TransConstant;
 import org.apache.dolphinscheduler.common.enums.Flag;
 import org.apache.dolphinscheduler.common.enums.ProcessExecutionTypeEnum;
 import org.apache.dolphinscheduler.common.enums.ReleaseState;
@@ -124,6 +126,7 @@ public class ProcessDefinition {
      * create user name
      */
     @TableField(exist = false)
+    @Translation(type = TransConstant.USER_ID_TO_NAME, mapper = "userId")
     private String userName;
 
     /**

@@ -17,9 +17,7 @@
 
 import { useI18n } from 'vue-i18n'
 import { reactive, ref, SetupContext } from 'vue'
-import { useUserStore } from '@/store/user/user'
 import type { FormRules } from 'naive-ui'
-import type { UserInfoRes } from '@/service/modules/users/types'
 import { createProject, updateProject } from '@/service/modules/projects'
 
 export function useForm(
@@ -27,13 +25,11 @@ export function useForm(
   ctx: SetupContext<('cancelModal' | 'confirmModal')[]>
 ) {
   const { t } = useI18n()
-  const userStore = useUserStore()
 
   const resetForm = () => {
     variables.model = {
       projectName: '',
       description: '',
-      userName: (userStore.getUserInfo as UserInfoRes).userName
     }
   }
 
@@ -42,7 +38,6 @@ export function useForm(
     model: {
       projectName: '',
       description: '',
-      userName: (userStore.getUserInfo as UserInfoRes).userName
     },
     saving: false,
     rules: {
@@ -52,15 +47,6 @@ export function useForm(
         validator() {
           if (variables.model.projectName === '') {
             return new Error(t('project.list.project_tips'))
-          }
-        }
-      },
-      userName: {
-        required: true,
-        trigger: ['input', 'blur'],
-        validator() {
-          if (variables.model.userName === '') {
-            return new Error(t('project.list.username_tips'))
           }
         }
       }

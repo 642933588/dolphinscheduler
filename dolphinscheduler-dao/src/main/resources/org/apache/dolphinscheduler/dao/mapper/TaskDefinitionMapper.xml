@@ -54,7 +54,7 @@
     <select id="countDefinitionGroupByUser" resultType="org.apache.dolphinscheduler.dao.model.WorkflowDefinitionCountDto">
         SELECT td.user_id as user_id, tu.user_name as user_name, count(0) as count
         FROM t_ds_task_definition td
-        JOIN t_ds_user tu on tu.id=td.user_id
+        left JOIN t_ds_user tu on tu.id=td.user_id
         where 1 = 1
         <if test="projectCodes != null and projectCodes.length != 0">
             and td.project_code in

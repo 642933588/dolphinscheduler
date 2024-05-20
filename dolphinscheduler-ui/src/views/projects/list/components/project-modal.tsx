@@ -50,14 +50,12 @@ const ProjectModal = defineComponent({
   setup(props, ctx) {
     const { variables, t, handleValidate } = useForm(props, ctx)
 
-    const userStore = useUserStore()
 
     const cancelModal = () => {
       if (props.statusRef === 0) {
         variables.model.projectName = ''
         variables.model.description = ''
       } else {
-        variables.model.userName = props.row.userName
         variables.model.projectName = props.row.name
         variables.model.description = props.row.description
       }
@@ -75,13 +73,9 @@ const ProjectModal = defineComponent({
       () => {
         if (props.statusRef === 0) {
           variables.model.projectName = ''
-          variables.model.userName = (
-            userStore.getUserInfo as UserInfoRes
-          ).userName
           variables.model.description = ''
         } else {
           variables.model.projectName = props.row.name
-          variables.model.userName = props.row.userName
           variables.model.description = props.row.description
         }
       }
@@ -91,7 +85,6 @@ const ProjectModal = defineComponent({
       () => props.row,
       () => {
         variables.model.projectName = props.row.name
-        variables.model.userName = props.row.userName
         variables.model.description = props.row.description
       }
     )
@@ -110,7 +103,7 @@ const ProjectModal = defineComponent({
         show={this.showModalRef}
         onConfirm={this.confirmModal}
         onCancel={this.cancelModal}
-        confirmDisabled={!this.model.projectName || !this.model.userName}
+        confirmDisabled={!this.model.projectName}
         confirmClassName='btn-submit'
         cancelClassName='btn-cancel'
         confirmLoading={this.saving}
@@ -122,14 +115,6 @@ const ProjectModal = defineComponent({
               v-model={[this.model.projectName, 'value']}
               placeholder={t('project.list.project_tips')}
               class='input-project-name'
-            />
-          </NFormItem>
-          <NFormItem label={t('project.list.owned_users')} path='userName'>
-            <NInput
-              allowInput={this.trim}
-              disabled={true}
-              v-model={[this.model.userName, 'value']}
-              placeholder={t('project.list.username_tips')}
             />
           </NFormItem>
           <NFormItem

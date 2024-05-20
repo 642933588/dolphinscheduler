@@ -17,6 +17,8 @@
 
 package org.apache.dolphinscheduler.dao.model;
 
+import com.ruoyi.common.translation.annotation.Translation;
+import com.ruoyi.common.translation.constant.TransConstant;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,6 +28,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class WorkflowDefinitionCountDto {
 
+    @Translation(type = TransConstant.USER_ID_TO_NAME, mapper = "userId")
     private String userName;
 
     private Integer userId;

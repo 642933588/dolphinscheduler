@@ -19,6 +19,8 @@ package org.apache.dolphinscheduler.dao.entity;
 
 import java.util.Date;
 
+import com.ruoyi.common.translation.annotation.Translation;
+import com.ruoyi.common.translation.constant.TransConstant;
 import lombok.Data;
 
 import com.baomidou.mybatisplus.annotation.IdType;
@@ -58,6 +60,7 @@ public class ProjectUser {
      * user name
      */
     @TableField(exist = false)
+    @Translation(type = TransConstant.USER_ID_TO_NAME, mapper = "userId")
     private String userName;
 
     /**

@@ -44,7 +44,7 @@
         ,
         u.user_name as user_name
         from t_ds_datasource d
-        join t_ds_user u on d.user_id = u.id
+        left join t_ds_user u on d.user_id = u.id
         where 1 =1
         <if test="userId != 0">
             and d.id in
@@ -119,7 +119,7 @@
         ,
         u.user_name as user_name
         from t_ds_datasource d
-        join t_ds_user u on d.user_id = u.id
+        left join t_ds_user u on d.user_id = u.id
         where 1 =1
         <if test="name != null and name != ''">
             and d.name like concat ('%', #{name}, '%')

@@ -60,8 +60,8 @@
         pd.global_params, pd.flag, pd.locations, pd.warning_group_id, pd.create_time, pd.timeout, pd.update_time,
         u.user_name,p.name as project_name,pd.execution_type
         from t_ds_process_definition pd
-        JOIN t_ds_user u ON pd.user_id = u.id
-        JOIN  t_ds_project p ON pd.project_code = p.code
+        left JOIN t_ds_user u ON pd.user_id = u.id
+        left JOIN  t_ds_project p ON pd.project_code = p.code
         WHERE p.code = #{projectCode}
         and pd.name = #{processDefinitionName}
     </select>
@@ -135,7 +135,7 @@
     <select id="countDefinitionByProjectCodes" resultType="org.apache.dolphinscheduler.dao.model.WorkflowDefinitionCountDto">
         SELECT user_id as user_id, tu.user_name as user_name, count(0) as count
         FROM t_ds_process_definition td
-        JOIN t_ds_user tu on tu.id=td.user_id
+        left JOIN t_ds_user tu on tu.id=td.user_id
         where 1 = 1
         <if test="projectCodes != null and projectCodes.size() != 0">
             and td.project_code in
@@ -149,7 +149,7 @@
     <select id="countDefinitionByProjectCodesV2" resultType="org.apache.dolphinscheduler.dao.model.WorkflowDefinitionCountDto">
         SELECT td.user_id as user_id, tu.user_name as user_name, count(0) as count
         FROM t_ds_process_definition td
-        JOIN t_ds_user tu on tu.id=td.user_id
+        left JOIN t_ds_user tu on tu.id=td.user_id
         where 1 = 1
         <if test="projectCodes != null and projectCodes.size() != 0">
             and td.project_code in
@@ -170,13 +170,12 @@
         SELECT
             pd.id, pd.code, pd.name, pd.version, pd.release_state, pd.project_code, pd.user_id, pd.description,
             pd.global_params, pd.flag, pd.locations, pd.warning_group_id, pd.create_time, pd.timeout,
-            pd.update_time, u.user_name,p.name AS project_name ,pd.execution_type
+            pd.update_time, p.name AS project_name ,pd.execution_type
         FROM
             t_ds_process_definition pd,
-            t_ds_user u,
             t_ds_project p
         WHERE
-            pd.user_id = u.id AND pd.project_code = p.code
+            pd.project_code = p.code
         AND pd.id = #{processDefineId}
     </select>
 
