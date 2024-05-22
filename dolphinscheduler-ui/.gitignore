@@ -16,7 +16,8 @@
 .vscode
 .idea
 .DS_Store
-
+deploy.sh
+dist.zip
 *.local
 *.swp
 *.tgz

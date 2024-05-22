@@ -107,11 +107,10 @@ export function useTable() {
                   ButtonLink,
                   {
                     onClick: () => {
-                      const routeUrl = router.resolve({
+                      void router.push({
                         name: 'workflow-definition-detail',
                         params: { code: row.code }
                       })
-                      window.open(routeUrl.href, '_blank')
                     }
                   },
                   {
