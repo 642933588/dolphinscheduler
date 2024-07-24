@@ -40,6 +40,8 @@ public class ApiConfig implements Validator {
 
     private boolean auditEnable = false;
 
+    private boolean permissionCheck = true;
+
     private TrafficConfiguration trafficControl = new TrafficConfiguration();
 
     private PythonGatewayConfiguration pythonGateway = new PythonGatewayConfiguration();

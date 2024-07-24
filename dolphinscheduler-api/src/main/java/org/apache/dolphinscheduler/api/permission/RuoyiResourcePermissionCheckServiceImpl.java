@@ -34,13 +34,18 @@
 package org.apache.dolphinscheduler.api.permission;
 
 import com.ruoyi.common.security.utils.SecurityUtils;
+import org.apache.dolphinscheduler.api.configuration.ApiConfig;
 import org.slf4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Set;
 
 @Component
 public class RuoyiResourcePermissionCheckServiceImpl extends ResourcePermissionCheckServiceImpl {
+
+    @Autowired
+    private ApiConfig apiConfig;
 
     @Override
     public boolean operationPermissionCheck(Object authorizationType, Integer userId,
@@ -58,8 +63,14 @@ public class RuoyiResourcePermissionCheckServiceImpl extends ResourcePermissionC
 
     @Override
     public Set<Object> userOwnedResourceIdsAcquisition(Object authorizationType, Integer userId, Logger logger) {
+        Integer id;
+        if (!apiConfig.isPermissionCheck()) {
+            id = 0;
+        } else {
+            id = SecurityUtils.isAdmin(userId.longValue()) ? 0 : userId;
+        }
         return (Set<Object>) RESOURCE_LIST_MAP.get(authorizationType).listAuthorizedResourceIds(
-                SecurityUtils.isAdmin(userId.longValue()) ? 0 : userId, logger);
+                id, logger);
     }
 
 }
