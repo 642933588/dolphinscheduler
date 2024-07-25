@@ -17,10 +17,13 @@
 
 package org.apache.dolphinscheduler.api.interceptor;
 
+import com.ruoyi.common.core.constant.SecurityConstants;
+import com.ruoyi.common.core.context.SecurityContextHolder;
+import com.ruoyi.common.core.utils.StringUtils;
+import com.ruoyi.common.security.auth.AuthUtil;
 import com.ruoyi.common.security.utils.SecurityUtils;
 import com.ruoyi.system.api.model.LoginUser;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.dolphinscheduler.api.enums.Status;
 import org.apache.dolphinscheduler.api.metrics.ApiServerMetrics;
 import org.apache.dolphinscheduler.api.security.Authenticator;
@@ -59,14 +62,17 @@ public class UserHandlerInterceptor implements HandlerInterceptor, Ordered {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         ApiServerMetrics.incApiRequestCount();
 
-        User user = new User();
-        LoginUser loginUser = SecurityUtils.getLoginUser();
-        user.setUserName(loginUser.getUsername());
-        user.setId(loginUser.getUserid().intValue());
-        user.setUserType(SecurityUtils.isAdmin(loginUser.getUserid()) ? UserType.ADMIN_USER : UserType.GENERAL_USER);
-        user.setTenantId(TenantConstants.DEFAULT_TENANT_Id);
-        user.setTenantCode(TenantConstants.DEFAULT_TENANT_CODE);
-        request.setAttribute(Constants.SESSION_USER, user);
+        String token = SecurityUtils.getToken();
+        if (StringUtils.isNotEmpty(token)) {
+            LoginUser loginUser = SecurityUtils.getLoginUser();
+            User user = new User();
+            user.setUserName(loginUser.getUsername());
+            user.setId(loginUser.getUserid().intValue());
+            user.setUserType(SecurityUtils.isAdmin(loginUser.getUserid()) ? UserType.ADMIN_USER : UserType.GENERAL_USER);
+            user.setTenantId(TenantConstants.DEFAULT_TENANT_Id);
+            user.setTenantCode(TenantConstants.DEFAULT_TENANT_CODE);
+            request.setAttribute(Constants.SESSION_USER, user);
+        }
         return true;
     }
 

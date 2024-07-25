@@ -103,6 +103,12 @@
         from t_ds_user u ,t_ds_access_token t
         where u.id = t.user_id and token=#{token} and t.expire_time > #{now}
     </select>
+    <select id="queryUserIdByToken" resultType="java.lang.Integer">
+        select
+            user_id
+        from t_ds_access_token t
+        where  t.token=#{token} and t.expire_time > #{now}
+    </select>
     <select id="queryUserListByQueue" resultType="org.apache.dolphinscheduler.dao.entity.User">
         select
         <include refid="baseSql"/>

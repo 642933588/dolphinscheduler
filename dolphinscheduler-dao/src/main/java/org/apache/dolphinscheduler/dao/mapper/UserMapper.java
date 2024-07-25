@@ -124,6 +124,8 @@ public interface UserMapper extends BaseMapper<User> {
      */
     User queryUserByToken(@Param("token") String token, @Param("now") Date now);
 
+    Integer queryUserIdByToken(@Param("token") String token, @Param("now") Date now);
+
     /**
      * query user by queue name
      *

@@ -96,7 +96,6 @@ public class AccessTokenController extends BaseController {
      * generate token string
      *
      * @param loginUser login user
-     * @param userId token for user
      * @param expireTime expire time
      * @return token string
      */
@@ -105,9 +104,8 @@ public class AccessTokenController extends BaseController {
     @ResponseStatus(HttpStatus.CREATED)
     @ApiException(GENERATE_TOKEN_ERROR)
     public Result<String> generateToken(@RequestAttribute(value = Constants.SESSION_USER) User loginUser,
-                                        @RequestParam(value = "userId") int userId,
                                         @RequestParam(value = "expireTime") String expireTime) {
-        String token = accessTokenService.generateToken(loginUser, userId, expireTime);
+        String token = accessTokenService.generateToken(loginUser, loginUser.getId(), expireTime);
         return Result.success(token);
     }
 
