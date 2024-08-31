@@ -37,7 +37,7 @@ export default {
         title: '租户管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -48,7 +48,7 @@ export default {
         title: '用户管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -59,7 +59,7 @@ export default {
         title: '告警组管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -70,7 +70,7 @@ export default {
         title: 'Worker分组管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -81,7 +81,7 @@ export default {
         title: 'Yarn队列管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -92,7 +92,7 @@ export default {
         title: '环境管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -103,7 +103,7 @@ export default {
         title: '集群管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -125,7 +125,7 @@ export default {
         title: '告警实例管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     },
     {
@@ -136,7 +136,7 @@ export default {
         title: 'K8S命名空间管理',
         activeMenu: 'security',
         showSide: true,
-        auth: ['ADMIN_USER']
+        auth: []
       }
     }
   ]

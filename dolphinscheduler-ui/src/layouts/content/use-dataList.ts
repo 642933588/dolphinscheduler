@@ -283,18 +283,17 @@ export function useDataList() {
         key: 'security',
         icon: renderIcon(SafetyCertificateOutlined),
         children:
-          (userStore.getUserInfo as UserInfoRes).userType === 'ADMIN_USER'
-            ? [
+              [
                 {
                   label: t('menu.tenant_manage'),
                   key: '/security/tenant-manage',
                   icon: renderIcon(UsergroupAddOutlined)
                 },
-                {
-                  label: t('menu.user_manage'),
-                  key: '/security/user-manage',
-                  icon: renderIcon(UserAddOutlined)
-                },
+                // {
+                //   label: t('menu.user_manage'),
+                //   key: '/security/user-manage',
+                //   icon: renderIcon(UserAddOutlined)
+                // },
                 {
                   label: t('menu.alarm_group_manage'),
                   key: '/security/alarm-group-manage',
@@ -336,13 +335,7 @@ export function useDataList() {
                   icon: renderIcon(SafetyOutlined)
                 }
               ]
-            : [
-                {
-                  label: t('menu.token_manage'),
-                  key: '/security/token-manage',
-                  icon: renderIcon(SafetyOutlined)
-                }
-              ]
+
       }
     ]
   }
