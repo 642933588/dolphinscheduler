@@ -242,9 +242,9 @@ public class TaskGroupServiceImpl extends BaseServiceImpl implements TaskGroupSe
     @Override
     public Map<String, Object> queryTaskGroupByProjectCode(User loginUser, int pageNo, int pageSize, Long projectCode) {
         Map<String, Object> result = new HashMap<>();
-        if (!hasProjectPerm(loginUser, projectCode, result, false)) {
-            return result;
-        }
+//        if (!hasProjectPerm(loginUser, projectCode, result, false)) {
+//            return result;
+//        }
         Page<TaskGroup> page = new Page<>(pageNo, pageSize);
         IPage<TaskGroup> taskGroupPaging =
                 taskGroupMapper.queryTaskGroupPagingByProjectCode(page, projectCode);
