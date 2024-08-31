@@ -61,7 +61,7 @@
     </modules>
 
     <properties>
-        <ruoyi.version>3.6.4</ruoyi.version>
+        <jiron.version>1.0.0</jiron.version>
         <spring-cloud.version>2021.0.8</spring-cloud.version>
         <spring-cloud-alibaba.version>2021.0.5.0</spring-cloud-alibaba.version>
 
@@ -126,56 +126,56 @@
             </dependency>
             <!-- 核心模块 -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-core</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-core</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
             <!-- 安全模块 -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-security</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-security</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-api-system</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-api-system</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
 
             <!-- 数据脱敏 -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-sensitive</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-sensitive</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
             <!-- 权限范围 -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-datascope</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-datascope</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
             <!-- 多数据源 -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-datasource</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-datasource</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
             <!-- 缓存服务 -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-redis</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-redis</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
-            <!-- RuoYi Common Log -->
+            <!-- jiron Common Log -->
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-log</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-log</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.ruoyi</groupId>
-                <artifactId>ruoyi-common-translation</artifactId>
-                <version>${ruoyi.version}</version>
+                <groupId>com.jiron</groupId>
+                <artifactId>jiron-common-translation</artifactId>
+                <version>${jiron.version}</version>
             </dependency>
 
             <dependency>

@@ -17,8 +17,8 @@
 
 package org.apache.dolphinscheduler.dao.entity;
 
-import com.ruoyi.common.translation.annotation.Translation;
-import com.ruoyi.common.translation.constant.TransConstant;
+import com.jiron.common.translation.annotation.Translation;
+import com.jiron.common.translation.constant.TransConstant;
 import org.apache.dolphinscheduler.common.enums.FailureStrategy;
 import org.apache.dolphinscheduler.common.enums.Priority;
 import org.apache.dolphinscheduler.common.enums.ReleaseState;

@@ -17,8 +17,8 @@
 
 package org.apache.dolphinscheduler.dao.entity;
 
-import com.ruoyi.common.translation.annotation.Translation;
-import com.ruoyi.common.translation.constant.TransConstant;
+import com.jiron.common.translation.annotation.Translation;
+import com.jiron.common.translation.constant.TransConstant;
 import org.apache.dolphinscheduler.spi.enums.DbType;
 
 import java.util.Date;

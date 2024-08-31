@@ -17,7 +17,7 @@
 
 package org.apache.dolphinscheduler.api;
 
-import com.ruoyi.common.security.annotation.EnableRyFeignClients;
+import com.jiron.common.security.annotation.EnableRyFeignClients;
 import org.apache.dolphinscheduler.api.metrics.ApiServerMetrics;
 import org.apache.dolphinscheduler.common.enums.PluginType;
 import org.apache.dolphinscheduler.common.thread.DefaultUncaughtExceptionHandler;

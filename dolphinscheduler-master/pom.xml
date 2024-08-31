@@ -53,6 +53,12 @@
         <dependency>
             <groupId>org.apache.dolphinscheduler</groupId>
             <artifactId>dolphinscheduler-service</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>jiron-common-translation</artifactId>
+                    <groupId>com.jiron</groupId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>

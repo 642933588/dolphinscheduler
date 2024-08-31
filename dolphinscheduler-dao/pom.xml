@@ -40,8 +40,8 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.ruoyi</groupId>
-            <artifactId>ruoyi-common-translation</artifactId>
+            <groupId>com.jiron</groupId>
+            <artifactId>jiron-common-translation</artifactId>
         </dependency>
 
         <!-- dolphinscheduler -->

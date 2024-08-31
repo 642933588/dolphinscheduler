@@ -33,7 +33,7 @@
 
 package org.apache.dolphinscheduler.api.permission;
 
-import com.ruoyi.common.security.utils.SecurityUtils;
+import com.jiron.common.security.utils.SecurityUtils;
 import org.apache.dolphinscheduler.api.configuration.ApiConfig;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,10 +42,19 @@ import org.springframework.stereotype.Component;
 import java.util.Set;
 
 @Component
-public class RuoyiResourcePermissionCheckServiceImpl extends ResourcePermissionCheckServiceImpl {
+public class JironResourcePermissionCheckServiceImpl extends ResourcePermissionCheckServiceImpl {
 
     @Autowired
     private ApiConfig apiConfig;
+
+    @Override
+    public boolean resourcePermissionCheck(Object authorizationType, Object[] needChecks, Integer userId,
+                                           Logger logger) {
+        if (!apiConfig.isPermissionCheck()) {
+            return true;
+        }
+        return super.resourcePermissionCheck(authorizationType, needChecks, userId, logger);
+    }
 
     @Override
     public boolean operationPermissionCheck(Object authorizationType, Integer userId,
@@ -54,11 +63,6 @@ public class RuoyiResourcePermissionCheckServiceImpl extends ResourcePermissionC
             return true;
         }
         return RESOURCE_LIST_MAP.get(authorizationType).permissionCheck(userId, permissionKey, logger);
-    }
-
-    @Override
-    public boolean functionDisabled() {
-        return false;
     }
 
     @Override

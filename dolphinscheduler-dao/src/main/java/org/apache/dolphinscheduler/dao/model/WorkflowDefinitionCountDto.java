@@ -17,8 +17,8 @@
 
 package org.apache.dolphinscheduler.dao.model;
 
-import com.ruoyi.common.translation.annotation.Translation;
-import com.ruoyi.common.translation.constant.TransConstant;
+import com.jiron.common.translation.annotation.Translation;
+import com.jiron.common.translation.constant.TransConstant;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

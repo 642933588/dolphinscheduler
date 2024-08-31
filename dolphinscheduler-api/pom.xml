@@ -50,24 +50,24 @@
             <groupId>com.alibaba.cloud</groupId>
             <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
         </dependency>
-        <!-- RuoYi Common DataSource -->
+        <!-- jiron Common DataSource -->
         <dependency>
-            <groupId>com.ruoyi</groupId>
-            <artifactId>ruoyi-common-datasource</artifactId>
+            <groupId>com.jiron</groupId>
+            <artifactId>jiron-common-datasource</artifactId>
         </dependency>
 
-        <!-- RuoYi Common DataScope -->
+        <!-- jiron Common DataScope -->
         <dependency>
-            <groupId>com.ruoyi</groupId>
-            <artifactId>ruoyi-common-datascope</artifactId>
+            <groupId>com.jiron</groupId>
+            <artifactId>jiron-common-datascope</artifactId>
         </dependency>
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.ruoyi</groupId>
-            <artifactId>ruoyi-api-system</artifactId>
+            <groupId>com.jiron</groupId>
+            <artifactId>jiron-api-system</artifactId>
         </dependency>
         <!-- dolphinscheduler -->
         <dependency>

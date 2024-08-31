@@ -1,14 +1,14 @@
 package org.apache.dolphinscheduler.api.service.extend;
 
 import com.google.api.client.util.Lists;
-import com.ruoyi.common.core.constant.SecurityConstants;
-import com.ruoyi.common.core.domain.R;
-import com.ruoyi.common.core.exception.ServiceException;
-import com.ruoyi.common.core.utils.StringUtils;
-import com.ruoyi.common.security.utils.SecurityUtils;
-import com.ruoyi.system.api.RemoteUserService;
-import com.ruoyi.system.api.domain.SysUser;
-import com.ruoyi.system.api.model.LoginUser;
+import com.jiron.common.core.constant.SecurityConstants;
+import com.jiron.common.core.domain.R;
+import com.jiron.common.core.exception.ServiceException;
+import com.jiron.common.core.utils.StringUtils;
+import com.jiron.common.security.utils.SecurityUtils;
+import com.jiron.system.api.RemoteUserService;
+import com.jiron.system.api.domain.SysUser;
+import com.jiron.system.api.model.LoginUser;
 import org.apache.dolphinscheduler.common.constants.TenantConstants;
 import org.apache.dolphinscheduler.common.enums.UserType;
 import org.apache.dolphinscheduler.dao.entity.User;
